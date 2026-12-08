@@ -89,8 +89,52 @@ footer{background:var(--brand2);color:#dbe6ff;padding:28px 0;text-align:center;f
 .band{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;text-align:center;padding:48px 0}.band h2{margin-bottom:14px}.band .btn{background:#fff;color:var(--brand2)}
 .grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:12px}.card{display:grid;grid-template-columns:46px 1fr;column-gap:14px;padding:14px 16px;align-content:start}.card .ic{grid-row:1/4;width:46px;height:46px;font-size:1.35rem;margin:0;border-radius:12px}.card h3{font-size:1rem;margin:0 0 2px}.card p{font-size:.85rem;line-height:1.4;margin:0 0 6px}.card a{font-size:.85rem}.more{grid-column:1/-1;justify-self:center;margin-top:6px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:100;padding:16px}.modal[hidden]{display:none}.mbox{background:var(--bg);border-radius:16px;padding:26px;width:100%;max-width:420px;position:relative;border-top:5px solid var(--accent);max-height:90vh;overflow:auto;animation:pop .2s}.mbox h3{margin:2px 0 0;font-size:1.3rem;color:var(--brand)}.mbox small{color:var(--muted)}.mx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.8rem;cursor:pointer;color:var(--muted);line-height:1}@keyframes pop{from{transform:scale(.92);opacity:0}}
+@media(hover:hover){
+/* ===== Hover style = same as LIVE UPDATES (emerald gradient + gold border + shine) ===== */
+.grid .card:hover,.step:hover,.why div:hover,.stat:hover,.faq details:hover,.tab:hover,.tbtn:hover{background:linear-gradient(135deg,#022c22,#064e3b 60%,#0f7b5f);border-color:#fbbf24;color:#fff;box-shadow:0 10px 24px rgba(2,44,34,.4),inset 0 2px 0 #fbbf24}
+.btn:hover{background:linear-gradient(135deg,#022c22,#064e3b 60%,#0f7b5f)!important;color:#fff!important;box-shadow:0 8px 20px rgba(2,44,34,.4),inset 0 0 0 2px #fbbf24;transform:translateY(-2px)}
+.card,.step,.why div,.stat,.tab,.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,color .2s}.step{overflow:visible}
+.card:hover::after,.why div:hover::after,.stat:hover::after,.tab:hover::after,.btn:hover::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);background-size:250% 100%;animation:shine 2.5s linear infinite;pointer-events:none}
+.grid .card:hover h3,.step:hover h3,.why div:hover,.stat:hover span,.faq details:hover summary{color:#fff}
+.grid .card:hover p,.step:hover p,.faq details:hover p,.stat:hover span{color:#cfe9de}
+.grid .card:hover a,.stat:hover b{color:#fbbf24}
+.hero .btn.alt:hover{background:linear-gradient(135deg,#022c22,#064e3b 60%,#0f7b5f)!important}
+}
+/* ===== Animated icons ===== */
+@media(hover:hover){
+.card:hover .ic{animation:icFloat .8s ease-in-out infinite}
+.card:nth-child(4n+2):hover .ic{animation:icWiggle .7s ease-in-out infinite}
+.card:nth-child(4n+3):hover .ic{animation:icPulse .7s ease-in-out infinite}
+.card:nth-child(4n):hover .ic{animation:icBounce 1s ease-in-out infinite}
+}
+@keyframes icFloat{50%{transform:translateY(-5px)}}
+@keyframes icWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes icPulse{50%{transform:scale(1.15)}}
+@keyframes icBounce{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-8px)}35%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+.float a:first-child{animation:ring 2s infinite,sway 3s ease-in-out infinite}
+.float a:last-child{animation:ring2 2s infinite .6s,sway 3s ease-in-out infinite .5s}
+@keyframes ring{0%{box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 0 rgba(31,168,85,.6)}70%,100%{box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 16px rgba(31,168,85,0)}}
+@keyframes ring2{0%{box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 0 rgba(15,123,95,.6)}70%,100%{box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 16px rgba(15,123,95,0)}}
+@keyframes sway{0%,100%{transform:rotate(0)}10%{transform:rotate(-14deg)}20%{transform:rotate(12deg)}30%{transform:rotate(-8deg)}40%{transform:rotate(0)}}
+.tbtn{animation:icFloat 3.5s ease-in-out infinite}
+.step::before{animation:icPulse 2s ease-in-out infinite}
+.hero .cta .btn:first-child{animation:glow 2.4s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}60%{box-shadow:0 0 0 12px rgba(245,158,11,0)}}
+@media(prefers-reduced-motion:reduce){.card .ic,.float a,.tbtn,.step::before,.hero .cta .btn,.art svg,.news .track,.news::after,.cur,.news .dot{animation:none!important}}
+/* ===== Colourful header + hover effects ===== */
+header{background:linear-gradient(90deg,var(--bg),var(--surface) 50%,var(--bg));border-bottom:0;box-shadow:0 6px 22px rgba(6,78,59,.14)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--accent),#e4572e,var(--accent),var(--brand));background-size:200% 100%;animation:hbar 6s linear infinite}
+@keyframes hbar{to{background-position:200% 0}}
+.logo{background:linear-gradient(90deg,var(--brand),#e4572e 60%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .2s}
+.logo small{-webkit-text-fill-color:var(--muted)}
+.logo:hover{transform:scale(1.04)}
+nav ul{gap:4px}
+nav ul a{display:block;padding:8px 13px;border-radius:99px;font-size:.93rem;transition:transform .2s,box-shadow .2s,color .2s;position:relative;overflow:hidden}
+nav ul a:hover,nav ul a.on{background:linear-gradient(135deg,#022c22,#064e3b 60%,#0f7b5f);color:#fff;box-shadow:0 6px 16px rgba(2,44,34,.35),inset 0 -3px 0 #fbbf24}
+nav ul a:hover{transform:translateY(-2px)}
+nav ul a:hover::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);background-size:250% 100%;animation:shine 2s linear infinite;pointer-events:none}
+@media(max-width:900px){nav ul a{border-radius:10px;font-size:1rem}nav ul{gap:2px}}
 @media(max-width:900px){.hero-grid,.about{grid-template-columns:1fr}.art{max-width:340px;margin:auto}#menu{display:block}nav{position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
-nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav li a{display:block;padding:12px 0}
+nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav li a{display:block;padding:12px 14px;border-radius:10px}
 .stats{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}.hero{padding:56px 0 70px}.hdr-btn{display:none}}
 @media(max-width:480px){
 .wrap{padding:0 16px}.logo{font-size:1rem}.logo small{font-size:.6rem}.nav{height:62px}nav{top:62px}
@@ -310,6 +354,16 @@ document.getElementById("f").addEventListener("submit",e=>{
  document.getElementById("msg").textContent="Opening WhatsApp with your enquiry…";
  e.target.reset();
 });
+
+/* ===== Highlight current section in menu ===== */
+(function(){
+ const links=[...document.querySelectorAll("nav ul a")];
+ const map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+ function upd(){let cur="home";const y=window.scrollY+120;
+  map.forEach((a,id)=>{const el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});
+  links.forEach(a=>a.classList.toggle("on",a===map.get(cur)&&cur!=="home"))}
+ window.addEventListener("scroll",upd,{passive:true});upd();
+})();
 
 /* ===== Dark / Light theme toggle ===== */
 (function(){
