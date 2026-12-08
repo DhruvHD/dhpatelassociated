@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DH Patel Associated – GST, Income Tax &amp; Company Registration in Ahmedabad</title>
-<meta name="claude:search" content="Website of DH Patel Associated, a tax and accounting consultancy in Gota, Ahmedabad. Visitors browse services such as GST registration, income tax return filing, company registration and bookkeeping, then send an enquiry that opens WhatsApp. Clean blue and white business site, similar to a CA firm or tax consultant website.">
+<meta name="claude:search" content="Website of DH Patel Associated, a tax and accounting consultancy in Gota, Ahmedabad. Visitors browse services such as GST registration, income tax return filing, company registration and bookkeeping, see a scrolling GST and tax news ticker, then send an enquiry that opens WhatsApp. Clean green and amber business site, similar to a CA firm or tax consultant website.">
 <style>
 :root{--bg:#fff;--surface:#fff6e5;--text:#1f2a24;--muted:#5f6b62;--brand:#0f7b5f;--brand2:#064e3b;--accent:#f59e0b;--line:#ecdfc3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1814;--surface:#13251e;--text:#e8f5ee;--muted:#9bb5a8;--brand:#2fc99a;--brand2:#0b4a38;--line:#24402f;color-scheme:dark}}
@@ -39,6 +39,14 @@ h2{font-size:1.9rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 32px;max-w
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .stat b{display:block;font-size:1.8rem;color:var(--brand)}.stat span{color:var(--muted);font-size:.9rem}
+.news{display:flex;align-items:center;margin:26px 0 -12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.news b{background:var(--accent);color:#1a1a1a;padding:11px 16px;white-space:nowrap;font-size:.9rem}
+.news .mq{overflow:hidden;flex:1;white-space:nowrap}
+.news .track{display:inline-block;padding-left:100%;animation:mq 60s linear infinite}
+.news:hover .track{animation-play-state:paused}
+.news .track a{margin-right:56px;font-size:.92rem;font-weight:600}
+.news .track a:hover{color:var(--brand);text-decoration:underline}
+@keyframes mq{to{transform:translateX(-100%)}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .tab{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer;font-weight:600;font-size:.95rem}
 .tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -99,6 +107,7 @@ nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav l
 <div class="stat"><b data-n="800">0</b><span>Clients Across India</span></div>
 </div>
 
+<div class="wrap"><div class="news"><b>📰 Latest Updates</b><div class="mq"><div class="track" id="track"></div></div></div></div>
 
 <section id="services"><div class="wrap">
 <h2>Our Services</h2><p class="sub">Everything your business needs for tax, accounting and legal compliance, under one roof.</p>
@@ -280,6 +289,24 @@ document.getElementById("f").addEventListener("submit",e=>{
  document.getElementById("msg").textContent="Opening WhatsApp with your enquiry…";
  e.target.reset();
 });
+
+/* ===== Auto news ticker (GST / Income Tax) ===== */
+const NEWS_FEED="https://news.google.com/rss/search?q="+encodeURIComponent("GST India OR income tax India OR ITR OR TDS when:7d")+"&hl=en-IN&gl=IN&ceid=IN:en";
+const NEWS_FALLBACK=[
+ {t:"GSTR-1 monthly filing: due on the 11th of every month",u:"https://www.gst.gov.in"},
+ {t:"GSTR-3B monthly filing: due on the 20th of every month",u:"https://www.gst.gov.in"},
+ {t:"Income Tax updates and e-filing portal",u:"https://www.incometax.gov.in"}
+];
+function renderNews(items){
+ const tr=document.getElementById("track");tr.innerHTML="";
+ items.forEach(n=>{const a=document.createElement("a");a.textContent="• "+n.t;a.href=n.u;a.target="_blank";a.rel="noopener";tr.appendChild(a)});
+ tr.style.animationDuration=Math.max(30,tr.textContent.length/6)+"s";
+}
+renderNews(NEWS_FALLBACK);
+fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(NEWS_FEED))
+ .then(r=>r.json())
+ .then(d=>{if(d.items&&d.items.length)renderNews(d.items.slice(0,10).map(i=>({t:i.title,u:i.link})))})
+ .catch(()=>{});
 </script>
 </body>
 </html>
