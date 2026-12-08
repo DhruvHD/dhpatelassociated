@@ -26,6 +26,9 @@ nav a{font-weight:600;font-size:.95rem}nav a:hover{color:var(--brand)}
 .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 16px}
 .hero p{max-width:600px;font-size:1.1rem;opacity:.92}
 .hero .tag{display:inline-block;background:var(--accent);color:#1a1a1a;font-weight:700;padding:5px 12px;border-radius:99px;font-size:.85rem;margin-bottom:18px}
+.hero .tag{max-width:100%;min-height:2em}
+.cur{display:inline-block;width:2px;height:1em;background:#1a1a1a;margin-left:2px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero .btn:not(.alt){background:var(--accent);color:#1a1a1a}
 .hdr-btn{background:var(--accent)!important;color:#1a1a1a!important}.band .btn{background:var(--accent)!important;color:#1a1a1a!important}
@@ -99,7 +102,7 @@ nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav l
 
 <main id="home">
 <div class="hero"><div class="wrap hero-grid"><div>
-<span class="tag">GST Registration in just 1 day</span>
+<span class="tag" id="typed"><span>✸ </span><span id="tt">GST Registration in Just One Day at ₹1,499/-</span><span class="cur"></span></span>
 <h1>GST, Income Tax &amp; Company Registration Experts in Ahmedabad</h1>
 <p>DH Patel Associated helps individuals, startups and businesses stay compliant with accurate, on-time and affordable tax and accounting services from our Gota, Ahmedabad office.</p>
 <div class="cta"><a class="btn" href="#contact">Get Free Consultation</a><a class="btn alt" href="tel:+919426139981">📞 +91 94261 39981</a></div>
@@ -294,6 +297,16 @@ document.getElementById("f").addEventListener("submit",e=>{
  document.getElementById("msg").textContent="Opening WhatsApp with your enquiry…";
  e.target.reset();
 });
+
+/* ===== Typing tag animation ===== */
+(function(){
+ const el=document.getElementById("tt"),full=el.textContent;let i=0,del=false;
+ function tick(){
+  if(!del){i++;el.textContent=full.slice(0,i);if(i>=full.length){del=true;return setTimeout(tick,2500)}return setTimeout(tick,100)}
+  i--;el.textContent=full.slice(0,i);if(i<=0){del=false;return setTimeout(tick,500)}setTimeout(tick,40);
+ }
+ el.textContent="";tick();
+})();
 
 /* ===== Auto news ticker (GST / Income Tax) ===== */
 const NEWS_FEED="https://news.google.com/rss/search?q="+encodeURIComponent("GST India OR income tax India OR ITR OR TDS when:7d")+"&hl=en-IN&gl=IN&ceid=IN:en";
