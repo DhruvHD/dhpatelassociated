@@ -67,6 +67,7 @@ footer{background:var(--brand2);color:#dbe6ff;padding:28px 0;text-align:center;f
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}.about svg{width:100%;height:auto;border-radius:18px}.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}.ticks li::before{content:"✔ ";color:#1fa855;font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}.step{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:20px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#1a1a1a;font-weight:800;display:grid;place-items:center}.step h3{margin:8px 0 4px}.step p{margin:0;color:var(--muted);font-size:.92rem}
 .band{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;text-align:center;padding:48px 0}.band h2{margin-bottom:14px}.band .btn{background:#fff;color:var(--brand2)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.card{display:grid;grid-template-columns:46px 1fr;column-gap:14px;padding:14px 16px;align-content:start}.card .ic{grid-row:1/4;width:46px;height:46px;font-size:1.35rem;margin:0;border-radius:12px}.card h3{font-size:1rem;margin:0 0 2px}.card p{font-size:.85rem;line-height:1.4;margin:0 0 6px}.card a{font-size:.85rem}.more{grid-column:1/-1;justify-self:center;margin-top:6px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:100;padding:16px}.modal[hidden]{display:none}.mbox{background:var(--bg);border-radius:16px;padding:26px;width:100%;max-width:420px;position:relative;border-top:5px solid var(--accent);max-height:90vh;overflow:auto;animation:pop .2s}.mbox h3{margin:2px 0 0;font-size:1.3rem;color:var(--brand)}.mbox small{color:var(--muted)}.mx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.8rem;cursor:pointer;color:var(--muted);line-height:1}@keyframes pop{from{transform:scale(.92);opacity:0}}
 @media(max-width:800px){.hero-grid,.about{grid-template-columns:1fr}.art{max-width:340px;margin:auto}#menu{display:block}nav{position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
 nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav li a{display:block;padding:12px 0}
@@ -97,7 +98,7 @@ nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav l
 <div class="stat"><b data-n="10">0</b><span>Expert Team Members</span></div>
 <div class="stat"><b data-n="800">0</b><span>Clients Across India</span></div>
 </div>
-
+<p style="text-align:center;color:var(--muted);font-size:.8rem;margin:10px 0 0">Update these figures to match your firm.</p>
 
 <section id="services"><div class="wrap">
 <h2>Our Services</h2><p class="sub">Everything your business needs for tax, accounting and legal compliance, under one roof.</p>
@@ -172,6 +173,14 @@ const S={
 "Intellectual Property":["Patents","Provisional Patent","Permanent Patent","Trademark Search and Filing"]
 };
 const D="Professional support from documentation to completion.";
+let showAll=false;const FEAT=["GST Registration","GST Return Filing","Income Tax Return Filing","Company Registration","Trademark Registration","TDS Return Filing","Bookkeeping Services","MSME / Udyam Registration","ROC Return Filing","FSSAI Registration","Partnership Firm / LLP","Payroll Processing"];
+const IC={"GST Registration":"🆔","GST Return Filing":"📅","GST Annual Return":"🗓️","GST Cancellation":"🚫","GST Refund":"💸","GST LUT Filing":"🚢",
+"Startup Registration":"🚀","Company Registration":"🏢","Partnership Firm / LLP":"🤝","Proprietorship Registration":"🧑‍💼","Trademark Registration":"™️","IEC Import-Export Code":"🌍","One Person Company":"👤","Public Limited Company":"🏛️","PF Registration":"👷","ESIC Registration":"🏥","ISO Registration":"🏅","ISI Registration":"✅","FSSAI Registration":"🍽️","NGO Registration":"💚","Section 8 Company":"🎗️","Trust Registration":"📜","MSME / Udyam Registration":"🏭",
+"Income Tax Return Filing":"📑","TDS Return Filing":"✂️","ROC Return Filing":"📂","Online PF Return":"💻","Online ESIC Return":"🩺","NRI Taxation":"✈️","Tax Audit":"🔍",
+"Bookkeeping Services":"📒","Accounts Outsourcing":"🤝","Payroll Processing":"💰","Account Finalization":"🧮","Financial Statements":"📊","Internal Audit Services":"🛡️","Bank / Business Loan":"🏦","MIS Reports":"📈",
+"LLP Annual Filing":"📆","Company Annual Compliance":"📋","DIR-3 KYC":"🪪","Form 20A":"📝","Add / Remove Director":"👔","Add / Remove Partner":"👥","Change Registered Office":"📍","Increase Authorised Capital":"🪙",
+"Proprietorship to Partnership":"🤝","Proprietorship to LLP":"🔁","Proprietorship to Pvt Ltd":"⬆️","Partnership to LLP":"🔄","Partnership to Pvt Ltd":"🏢","LLP to Pvt Ltd":"🔀","Pvt Ltd to Public Ltd":"📈","Change Company Name":"✏️","Change Business Activity":"🎯","Close Company / LLP":"🔒","Dissolve Partnership Firm":"🧩",
+"Patents":"💡","Provisional Patent":"📄","Permanent Patent":"🔬","Trademark Search and Filing":"🔎"};
 const DS={
 "GST Registration":"New GST number for your business, with full document and application support.",
 "GST Return Filing":"Monthly and quarterly GSTR-1, GSTR-3B filing done accurately and on time.",
@@ -239,14 +248,14 @@ const tabs=document.getElementById("tabs"),grid=document.getElementById("grid"),
 const all=[];const I={"GST":"🧾","Registrations":"🏢","Tax Filing":"📑","Accounting and Audit":"📊","Corporate Compliance":"⚖️","Change in Business":"🔄","Intellectual Property":"💡"};const cat={};
 function show(k){
  [...tabs.children].forEach(t=>t.classList.toggle("on",t.textContent===k));
- grid.innerHTML=(k==="All"?all:S[k]).map(s=>`<div class="card"><div class="ic">${I[cat[s]||k]}</div><h3>${s}</h3><p>${DS[s]||D}</p><a data-s="${s}">Enquire now →</a></div>`).join("");
+ if(k!=="All")showAll=false;const list=k==="All"?(showAll?all:FEAT):S[k];grid.innerHTML=list.map(s=>`<div class="card"><div class="ic">${IC[s]||I[cat[s]||k]}</div><h3>${s}</h3><p>${DS[s]||D}</p><a data-s="${s}">Enquire now →</a></div>`).join("")+(k==="All"&&!showAll?`<button class="btn more" id="more">View all ${all.length} services ↓</button>`:"");
 }
 ["All",...Object.keys(S)].forEach(k=>{
  const b=document.createElement("button");b.className="tab";b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b);
  if(k!=="All")S[k].forEach(s=>{all.push(s);cat[s]=k});
 });
 svc.innerHTML=all.concat("Other").map(s=>`<option>${s.replace("&amp;","&")}</option>`).join("");
-grid.addEventListener("click",e=>{const s=e.target.dataset.s;if(s)openModal(s)});
+grid.addEventListener("click",e=>{if(e.target.id==="more"){showAll=true;show("All");return}const s=e.target.dataset.s;if(s)openModal(s)});
 show("All");
 const nav=document.getElementById("nav");
 document.getElementById("menu").onclick=()=>nav.classList.toggle("open");
