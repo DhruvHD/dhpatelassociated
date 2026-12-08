@@ -67,6 +67,7 @@ footer{background:var(--brand2);color:#dbe6ff;padding:28px 0;text-align:center;f
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}.about svg{width:100%;height:auto;border-radius:18px}.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}.ticks li::before{content:"✔ ";color:#1fa855;font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}.step{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:20px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#1a1a1a;font-weight:800;display:grid;place-items:center}.step h3{margin:8px 0 4px}.step p{margin:0;color:var(--muted);font-size:.92rem}
 .band{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;text-align:center;padding:48px 0}.band h2{margin-bottom:14px}.band .btn{background:#fff;color:var(--brand2)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:100;padding:16px}.modal[hidden]{display:none}.mbox{background:var(--bg);border-radius:16px;padding:26px;width:100%;max-width:420px;position:relative;border-top:5px solid var(--accent);max-height:90vh;overflow:auto;animation:pop .2s}.mbox h3{margin:2px 0 0;font-size:1.3rem;color:var(--brand)}.mbox small{color:var(--muted)}.mx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.8rem;cursor:pointer;color:var(--muted);line-height:1}@keyframes pop{from{transform:scale(.92);opacity:0}}
 @media(max-width:800px){.hero-grid,.about{grid-template-columns:1fr}.art{max-width:340px;margin:auto}#menu{display:block}nav{position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
 nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav li a{display:block;padding:12px 0}
 .stats{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}.hero{padding:56px 0 70px}.hdr-btn{display:none}}
@@ -96,7 +97,7 @@ nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav l
 <div class="stat"><b data-n="10">0</b><span>Expert Team Members</span></div>
 <div class="stat"><b data-n="800">0</b><span>Clients Across India</span></div>
 </div>
-
+<p style="text-align:center;color:var(--muted);font-size:.8rem;margin:10px 0 0">Update these figures to match your firm.</p>
 
 <section id="services"><div class="wrap">
 <h2>Our Services</h2><p class="sub">Everything your business needs for tax, accounting and legal compliance, under one roof.</p>
@@ -152,6 +153,9 @@ nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav l
 
 <footer><div class="wrap">© <span id="yr"></span> DH Patel Associated · Gota, Ahmedabad · +91 94261 39981</div></footer>
 
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button id="mx" class="mx" aria-label="Close">×</button><small>Enquiry for</small><h3 id="mtitle"></h3>
+<form id="mf" style="border:0;padding:0;margin-top:14px"><label>Your name<input name="name" required></label><label>Mobile number<input name="phone" type="tel" pattern="[0-9+ ]{10,15}" required></label><label>Message (optional)<textarea name="msg" style="min-height:70px"></textarea></label><button class="btn wa" type="submit">Send on WhatsApp</button></form></div></div>
+
 <div class="float">
 <a href="https://wa.me/919426139981" target="_blank" rel="noopener" style="background:#1fa855" aria-label="WhatsApp">💬</a>
 <a href="tel:+919426139981" style="background:var(--brand)" aria-label="Call">📞</a>
@@ -168,23 +172,94 @@ const S={
 "Intellectual Property":["Patents","Provisional Patent","Permanent Patent","Trademark Search and Filing"]
 };
 const D="Professional support from documentation to completion.";
+const DS={
+"GST Registration":"New GST number for your business, with full document and application support.",
+"GST Return Filing":"Monthly and quarterly GSTR-1, GSTR-3B filing done accurately and on time.",
+"GST Annual Return":"GSTR-9 and 9C annual return with reconciliation of your books.",
+"GST Cancellation":"Smooth closure of your GST registration without penalties or pending filings.",
+"GST Refund":"Claim refunds on exports, inverted duty and excess tax paid.",
+"GST LUT Filing":"Letter of Undertaking for zero-rated exports without paying IGST.",
+"Startup Registration":"Startup India recognition and registrations to unlock benefits and funding.",
+"Company Registration":"Private Limited company incorporation with name approval, PAN and TAN.",
+"Partnership Firm / LLP":"Partnership deed or LLP formation with all government registrations.",
+"Proprietorship Registration":"Quick setup of a sole proprietorship with the licences you need.",
+"Trademark Registration":"Protect your brand name and logo with trademark search and filing.",
+"IEC Import-Export Code":"Get your IEC to start importing or exporting goods and services.",
+"One Person Company":"Run a company as a single owner with limited liability protection.",
+"Public Limited Company":"Incorporation for businesses planning to raise public capital.",
+"PF Registration":"Employee Provident Fund registration for your establishment.",
+"ESIC Registration":"Employee State Insurance registration and employee enrolment.",
+"ISO Registration":"ISO certification support to build trust and win bigger clients.",
+"ISI Registration":"BIS ISI mark licence for products that need quality certification.",
+"FSSAI Registration":"Food licence for restaurants, manufacturers, traders and home kitchens.",
+"NGO Registration":"Set up a non-profit organisation with 12A and 80G support.",
+"Section 8 Company":"Register a non-profit company for charitable or social purposes.",
+"Trust Registration":"Registration of public or private trusts and societies.",
+"MSME / Udyam Registration":"Udyam certificate for subsidies, easy loans and government schemes.",
+"Income Tax Return Filing":"ITR for salaried, business, professionals and companies, filed correctly.",
+"TDS Return Filing":"Quarterly TDS returns, challan checks and Form 16 / 16A generation.",
+"ROC Return Filing":"Annual returns and financial statements filed with the Registrar of Companies.",
+"Online PF Return":"Monthly PF return and ECR filing so employee contributions stay on track.",
+"Online ESIC Return":"Monthly ESIC contribution and half-yearly return filing.",
+"NRI Taxation":"Tax filing, DTAA benefits and property-related advice for NRIs.",
+"Tax Audit":"Audit under Income Tax Act with Form 3CA/3CB and 3CD reports.",
+"Bookkeeping Services":"Daily entries, ledgers and reconciliations kept neat and up to date.",
+"Accounts Outsourcing":"Hand over your entire accounts department to our experienced team.",
+"Payroll Processing":"Salary calculation, payslips and statutory deductions each month.",
+"Account Finalization":"Year-end closing with balance sheet and profit and loss statement.",
+"Financial Statements":"Accurate financial reports for banks, investors and compliance.",
+"Internal Audit Services":"Check controls and spot errors or leakages before they become costly.",
+"Bank / Business Loan":"Loan documentation, project reports and bank coordination for approvals.",
+"MIS Reports":"Easy management reports on sales, expenses and cash flow.",
+"LLP Annual Filing":"Form 8 and Form 11 filing to keep your LLP active and penalty free.",
+"Company Annual Compliance":"AOC-4, MGT-7, board meetings and other yearly company filings.",
+"DIR-3 KYC":"Yearly director KYC to avoid DIN deactivation and late fees.",
+"Form 20A":"Declaration of commencement of business filing for new companies.",
+"Add / Remove Director":"Appointment or resignation of directors with all ROC forms.",
+"Add / Remove Partner":"Admit or retire a partner with revised deed and registrations.",
+"Change Registered Office":"Shift your registered address within city, state or to another state.",
+"Increase Authorised Capital":"Raise authorised share capital as your company grows.",
+"Proprietorship to Partnership":"Convert your sole business into a partnership firm with a new deed.",
+"Proprietorship to LLP":"Move to limited liability protection with a smooth conversion.",
+"Proprietorship to Pvt Ltd":"Upgrade your business to a private limited company.",
+"Partnership to LLP":"Convert your firm to an LLP while keeping existing assets and licences.",
+"Partnership to Pvt Ltd":"Convert a partnership firm into a private limited company.",
+"LLP to Pvt Ltd":"Transition from LLP to a company for easier funding.",
+"Pvt Ltd to Public Ltd":"Convert a private company to public ahead of fundraising or listing.",
+"Change Company Name":"Name change approval, new certificate and updated records.",
+"Change Business Activity":"Amend objects clause and update registrations for a new line of business.",
+"Close Company / LLP":"Strike-off and winding up of company, OPC or LLP the right way.",
+"Dissolve Partnership Firm":"Dissolution deed and closure formalities for partnership firms.",
+"Patents":"Guidance and filing to protect your invention or technical idea.",
+"Provisional Patent":"Secure an early filing date while you finalise your invention.",
+"Permanent Patent":"Complete patent specification, filing and follow-up.",
+"Trademark Search and Filing":"Availability search and application to safeguard your brand."
+};
 const tabs=document.getElementById("tabs"),grid=document.getElementById("grid"),svc=document.getElementById("svc");
 const all=[];const I={"GST":"🧾","Registrations":"🏢","Tax Filing":"📑","Accounting and Audit":"📊","Corporate Compliance":"⚖️","Change in Business":"🔄","Intellectual Property":"💡"};const cat={};
 function show(k){
  [...tabs.children].forEach(t=>t.classList.toggle("on",t.textContent===k));
- grid.innerHTML=(k==="All"?all:S[k]).map(s=>`<div class="card"><div class="ic">${I[cat[s]||k]}</div><h3>${s}</h3><p>${D}</p><a data-s="${s}">Enquire now →</a></div>`).join("");
+ grid.innerHTML=(k==="All"?all:S[k]).map(s=>`<div class="card"><div class="ic">${I[cat[s]||k]}</div><h3>${s}</h3><p>${DS[s]||D}</p><a data-s="${s}">Enquire now →</a></div>`).join("");
 }
 ["All",...Object.keys(S)].forEach(k=>{
  const b=document.createElement("button");b.className="tab";b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b);
  if(k!=="All")S[k].forEach(s=>{all.push(s);cat[s]=k});
 });
 svc.innerHTML=all.concat("Other").map(s=>`<option>${s.replace("&amp;","&")}</option>`).join("");
-grid.addEventListener("click",e=>{const s=e.target.dataset.s;if(s){svc.value=s.replace("&amp;","&");document.getElementById("contact").scrollIntoView();}});
+grid.addEventListener("click",e=>{const s=e.target.dataset.s;if(s)openModal(s)});
 show("All");
 const nav=document.getElementById("nav");
 document.getElementById("menu").onclick=()=>nav.classList.toggle("open");
 nav.addEventListener("click",e=>{if(e.target.tagName==="A")nav.classList.remove("open")});
 document.getElementById("yr").textContent=new Date().getFullYear();
+const md=document.getElementById("modal"),mf=document.getElementById("mf");
+function openModal(s){document.getElementById("mtitle").textContent=s;mf.dataset.s=s;md.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>mf.name.focus(),50)}
+function closeModal(){md.hidden=true;document.body.style.overflow=""}
+md.addEventListener("click",e=>{if(e.target===md||e.target.id==="mx")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+mf.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(mf);
+ const text=`Hello DH Patel Associated,\nI want to enquire about: ${mf.dataset.s}\nName: ${d.get("name")}\nMobile: ${d.get("phone")}\nMessage: ${d.get("msg")||"-"}`;
+ window.open("https://wa.me/919426139981?text="+encodeURIComponent(text),"_blank");mf.reset();closeModal()});
 document.querySelectorAll("[data-n]").forEach(el=>{
  const n=+el.dataset.n;let c=0;const step=Math.ceil(n/50);
  const t=setInterval(()=>{c=Math.min(n,c+step);el.textContent=c+"+";if(c>=n)clearInterval(t)},30);
@@ -199,4 +274,3 @@ document.getElementById("f").addEventListener("submit",e=>{
 </script>
 </body>
 </html>
-
