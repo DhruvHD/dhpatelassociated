@@ -79,6 +79,8 @@ input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px 
 textarea{min-height:90px;resize:vertical}
 #msg{font-weight:600;color:#1fa855;min-height:1.2em}
 footer{background:var(--brand2);color:#dbe6ff;padding:28px 0;text-align:center;font-size:.9rem}
+.vc{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid #fbbf24;font-weight:600}
+.vc b{color:#fbbf24;font-size:1.05rem;letter-spacing:.06em}
 .float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:25}
 .float a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.4rem;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .hero{position:relative;overflow:hidden}.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}.hero::before{width:420px;height:420px;right:-120px;top:-140px}.hero::after{width:260px;height:260px;left:-80px;bottom:-120px}
@@ -250,7 +252,8 @@ section{padding:46px 0}h2{font-size:1.5rem}.band{padding:38px 0}
 </div></div></section>
 </main>
 
-<footer><div class="wrap">© <span id="yr"></span> DH Patel Associated · Gota, Ahmedabad · +91 94261 39981</div></footer>
+<footer><div class="wrap">© <span id="yr"></span> DH Patel Associated · Gota, Ahmedabad · +91 94261 39981
+<br><span class="vc">👁️ Total Visitors: <b id="vc">…</b></span></div></footer>
 
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button id="mx" class="mx" aria-label="Close">×</button><small>Enquiry for</small><h3 id="mtitle"></h3>
 <form id="mf" style="border:0;padding:0;margin-top:14px"><label>Your name<input name="name" required></label><label>Mobile number<input name="phone" type="tel" pattern="[0-9+ ]{10,15}" required></label><label>Message (optional)<textarea name="msg" style="min-height:70px"></textarea></label><button class="btn wa" type="submit">Send on WhatsApp</button></form></div></div>
@@ -425,6 +428,20 @@ fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(NEWS_FE
  .then(r=>r.json())
  .then(d=>{if(d.items&&d.items.length)renderNews(d.items.slice(0,10).map(i=>({t:i.title,u:i.link})))})
  .catch(()=>{});
+
+/* ===== Visitor counter ===== */
+(function(){
+ const el=document.getElementById("vc");
+ const NS="dhpatelassociated-in",KEY="visits"; // namespace tamara mate unique rakho
+ let seen=false;try{seen=localStorage.getItem("vc_seen")==="1"}catch(e){}
+ // pehli vaar j count vadhe; refresh par vadhe nahi
+ const url="https://api.counterapi.dev/v1/"+NS+"/"+KEY+(seen?"":"/up");
+ fetch(url).then(r=>r.json()).then(d=>{
+  const n=d.count!=null?d.count:0;
+  el.textContent=Number(n).toLocaleString("en-IN");
+  try{localStorage.setItem("vc_seen","1")}catch(e){}
+ }).catch(()=>{el.parentElement.style.display="none"});
+})();
 </script>
 </body>
 </html>
