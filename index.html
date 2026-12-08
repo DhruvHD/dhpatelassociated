@@ -145,14 +145,36 @@ section{padding:46px 0}h2{font-size:1.5rem}.band{padding:38px 0}
 .hero .tag{font-size:.78rem}.mbox{padding:20px}.float a{width:46px;height:46px}
 .tab{padding:7px 14px;font-size:.88rem}form{padding:18px}
 }
+.tli{display:none}
+@media(max-width:900px){
+.hr{display:none}
+#menu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:48px;height:48px;padding:0;margin-left:auto;border-radius:14px;border:2px solid #fbbf24;background:linear-gradient(135deg,#022c22,#064e3b 60%,#0f7b5f);box-shadow:0 6px 16px rgba(2,44,34,.35);cursor:pointer;animation:menuRing 2.4s infinite;transition:transform .2s}
+#menu:active{transform:scale(.92)}
+#menu span{display:block;height:3px;border-radius:3px;background:linear-gradient(90deg,#fbbf24,#fff);transition:transform .3s,opacity .2s,width .3s}
+#menu span:nth-child(1){width:24px}#menu span:nth-child(2){width:16px;align-self:flex-end;margin-right:12px}#menu span:nth-child(3){width:20px}
+#menu:hover span:nth-child(2){width:24px;margin-right:0}
+#menu.open{animation:none;background:linear-gradient(135deg,#f59e0b,#e4572e)}
+#menu.open span{background:#fff}
+#menu.open span:nth-child(1){width:24px;transform:translateY(8px) rotate(45deg)}
+#menu.open span:nth-child(2){opacity:0}
+#menu.open span:nth-child(3){width:24px;transform:translateY(-8px) rotate(-45deg)}
+}
+@keyframes menuRing{0%{box-shadow:0 6px 16px rgba(2,44,34,.35),0 0 0 0 rgba(245,158,11,.6)}70%,100%{box-shadow:0 6px 16px rgba(2,44,34,.35),0 0 0 12px rgba(245,158,11,0)}}
+@media(max-width:900px){.art{display:none}}
+@media(max-width:900px){
+.tbtn{display:none}
+.tli{display:block;border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.tli button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;background:none;font:inherit;font-weight:600;color:var(--text);border-radius:10px;cursor:pointer}
+.tli button:active{background:var(--surface)}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a href="#home" class="logo">DH Patel Associated<small>TAX · GST · COMPLIANCE</small></a>
-<button id="menu" aria-label="Menu">☰</button>
+<button id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav id="nav"><ul>
-<li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#why">Why Us</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#why">Why Us</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li class="tli"><button id="theme2" type="button" aria-label="Switch dark or light mode"></button></li>
 </ul></nav>
 <div class="hr"><button id="theme" class="tbtn" aria-label="Switch dark or light mode" title="Switch dark / light mode">☀️</button><a class="btn hdr-btn" href="tel:+919426139981">Call Now</a></div>
 </div></header>
@@ -332,8 +354,8 @@ svc.innerHTML=all.concat("Other").map(s=>`<option>${s.replace("&amp;","&")}</opt
 grid.addEventListener("click",e=>{if(e.target.id==="more"){showAll=true;show("All");return}const s=e.target.dataset.s;if(s)openModal(s)});
 show("All");
 const nav=document.getElementById("nav");
-document.getElementById("menu").onclick=()=>nav.classList.toggle("open");
-nav.addEventListener("click",e=>{if(e.target.tagName==="A")nav.classList.remove("open")});
+const mb=document.getElementById("menu");mb.onclick=()=>{const o=nav.classList.toggle("open");mb.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)};
+nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove("open");mb.classList.remove("open");mb.setAttribute("aria-expanded",false)}});
 document.getElementById("yr").textContent=new Date().getFullYear();
 const md=document.getElementById("modal"),mf=document.getElementById("mf");
 function openModal(s){document.getElementById("mtitle").textContent=s;mf.dataset.s=s;md.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>mf.name.focus(),50)}
@@ -367,11 +389,11 @@ document.getElementById("f").addEventListener("submit",e=>{
 
 /* ===== Dark / Light theme toggle ===== */
 (function(){
- const root=document.documentElement,tb=document.getElementById("theme");
- function setT(t){root.setAttribute("data-theme",t);tb.textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("theme",t)}catch(e){}}
+ const root=document.documentElement,tb=document.getElementById("theme"),tb2=document.getElementById("theme2");
+ function setT(t){root.setAttribute("data-theme",t);tb.textContent=t==="dark"?"☀️":"🌙";tb2.textContent=t==="dark"?"☀️  Switch to Light mode":"🌙  Switch to Dark mode";try{localStorage.setItem("theme",t)}catch(e){}}
  let s=null;try{s=localStorage.getItem("theme")}catch(e){}
  setT(s==="dark"?"dark":"light");
- tb.addEventListener("click",()=>setT(root.getAttribute("data-theme")==="dark"?"light":"dark"));
+ const flip=()=>setT(root.getAttribute("data-theme")==="dark"?"light":"dark");tb.addEventListener("click",flip);tb2.addEventListener("click",flip);
 })();
 
 /* ===== Typing tag animation ===== */
